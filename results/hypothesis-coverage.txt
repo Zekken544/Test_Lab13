@@ -1,0 +1,39 @@
+.....F                                                                   [100%]
+=================================== FAILURES ===================================
+________________ test_lab_score_must_be_between_zero_and_forty _________________
+
+    @given(st.integers(-5, 60))
+>   def test_lab_score_must_be_between_zero_and_forty(lab):
+                   ^^^
+
+tests_hypothesis/test_properties.py:42: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+lab = 41
+
+    @given(st.integers(-5, 60))
+    def test_lab_score_must_be_between_zero_and_forty(lab):
+        if 0 <= lab <= 40:
+            assert calc.total_score(0, lab, 0, 0, 0) == lab
+        else:
+>           with pytest.raises(ValueError):
+E           Failed: DID NOT RAISE <class 'ValueError'>
+E           Failing test case: test_lab_score_must_be_between_zero_and_forty(
+E               lab=41,
+E           )
+
+tests_hypothesis/test_properties.py:46: Failed
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover
+-------------------------------------------
+calc.py      39     14     30      8    59%
+-------------------------------------------
+TOTAL        39     14     30      8    59%
+Coverage JSON written to file results/hypothesis-coverage.json
+================================== Hypothesis ==================================
+`git apply .hypothesis/patches/2026-12-09--18904a3a.patch` to add failing test cases to your code.
+=========================== short test summary info ============================
+FAILED tests_hypothesis/test_properties.py::test_lab_score_must_be_between_zero_and_forty
+1 failed, 5 passed in 2.19s
