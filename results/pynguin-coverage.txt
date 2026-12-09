@@ -1,0 +1,43 @@
+........F................                                                [100%]
+=================================== FAILURES ===================================
+____________________________________ test_8 ____________________________________
+
+    def test_8():
+        var_0 = calc_.gpa(scores={False, True, False})
+        assert var_0 == pytest.approx(0.0, abs=0.01, rel=0.01)
+        var_2 = calc_.scholarship(
+            gpa_val=var_0, credits=var_0, has_violation=b"\x9f\x95f\x10\xbc\x18\xdc"
+        )
+        assert var_2 == 0
+        with pytest.raises(ValueError):
+>           calc_.gpa(scores={-1973, "Hy", -1616.47})
+
+tests_pynguin/test_calc.py:88: 
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+calc.py:42: in gpa
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+calc.py:42: in <genexpr>
+    return sum(_POINTS[letter_grade(s)] for s in scores) / len(scores)
+                       ^^^^^^^^^^^^^^^
+_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ 
+
+score = 'Hy'
+
+    def letter_grade(score):
+>       if score < 0 or score > 100:
+           ^^^^^^^^^
+E       TypeError: '<' not supported between instances of 'str' and 'int'
+
+calc.py:23: TypeError
+================================ tests coverage ================================
+_______________ coverage: platform linux, python 3.12.3-final-0 ________________
+
+Name      Stmts   Miss Branch BrPart  Cover
+-------------------------------------------
+calc.py      39      1     30      1    97%
+-------------------------------------------
+TOTAL        39      1     30      1    97%
+=========================== short test summary info ============================
+FAILED tests_pynguin/test_calc.py::test_8 - TypeError: '<' not supported betw...
+1 failed, 24 passed in 0.87s
